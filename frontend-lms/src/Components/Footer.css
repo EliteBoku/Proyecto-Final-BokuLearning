@@ -1,0 +1,125 @@
+.footer {
+  background-color: #1a1a1a; 
+  color: #ddd; 
+  padding: 3rem 0;
+  font-family: Arial, sans-serif; 
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* --- FILA PRINCIPAL (3 Columnas) --- */
+.footer-content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr; 
+  gap: 30px;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid #333;
+}
+
+.footer-section h3 {
+  color: #fff;
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  font-weight: bold;
+}
+
+/* Marca */
+.footer-logo {
+  color: #fff;
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-logo span {
+  color: #ffc107; 
+}
+
+.brand-description {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin-bottom: 1.5rem;
+}
+
+/* Enlaces */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 0.7rem;
+}
+
+.footer-section ul li a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.2s;
+}
+
+.footer-section ul li a:hover {
+  color: #ffc107; 
+}
+
+/* Redes Sociales */
+.social-links {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icon {
+  color: #fff;
+  font-size: 1.3rem;
+  transition: color 0.2s;
+}
+
+.social-icon:hover {
+  color: #ffc107; 
+}
+
+/* --- FILA INFERIOR (Legal) --- */
+.footer-bottom {
+  padding-top: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.legal-links a {
+  color: #999;
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+.legal-links a:hover {
+  color: #fff;
+}
+
+/* --- Responsive para dispositivos móviles --- */
+@media (max-width: 768px) {
+  .footer-content-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 30px;
+  }
+  
+  .social-links {
+    justify-content: center;
+    margin-top: 1rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .legal-links a {
+    margin: 0 10px;
+  }
+}

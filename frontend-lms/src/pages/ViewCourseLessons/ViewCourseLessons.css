@@ -1,0 +1,149 @@
+.vc-container {
+  display: flex;
+  gap: 24px;
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  background: #fff; 
+}
+
+.vc-left {
+  flex: 1;
+}
+.vc-left-bottom {
+  background: transparent !important;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-bottom: 10px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  color: #555;
+}
+.vc-left-bottom:hover {
+  color: #0b30ff; 
+}
+.vc-right {
+  width: 380px;
+}
+
+.vc-title {
+  font-size: 22px;
+  margin-bottom: 12px;
+  color: #222;
+}
+
+.vc-video-wrap {
+  background: transparent; 
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.vc-video {
+  width: 100%;
+  height: 420px;
+  background: #000; 
+  border-radius: 6px;
+}
+
+.vc-lecture-caption {
+  color: #333; 
+  margin-top: 8px;
+}
+
+.vc-mark-actions {
+  margin-top: 8px;
+}
+
+/* ====== LISTA DE LECCIONES ====== */
+
+.vc-lecture-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vc-lecture-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f8f8f8; 
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.vc-lecture-item:hover {
+  transform: translateY(-2px);
+  background: #f0f0f0;
+}
+
+.vc-lecture-item.active {
+  outline: 2px solid #2ecc71;
+  box-shadow: 0 4px 18px rgba(46, 204, 113, 0.1);
+}
+
+.vc-lecture-item.completed {
+  border-color: #2ecc71;
+  background: linear-gradient(90deg, rgba(46, 204, 113, 0.1), transparent);
+}
+
+.vc-play-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff; 
+  border: 1px solid #ddd;
+  color: #2ecc71; 
+  font-size: 18px;
+}
+
+.vc-lecture-content {
+  flex: 1;
+  color: #222; 
+  text-align: left;
+}
+
+.vc-lecture-title {
+  font-weight: 600;
+}
+
+.vc-lecture-meta {
+  font-size: 13px;
+  color: #666; 
+  margin-top: 4px;
+}
+
+.vc-check {
+  width: 36px;
+  text-align: center;
+  color: #2ecc71;
+  font-size: 18px;
+}
+
+.btn-primary {
+  background: #2ecc71;
+  color: #fff; 
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .vc-container {
+    flex-direction: column;
+  }
+
+  .vc-right {
+    width: 100%;
+  }
+}

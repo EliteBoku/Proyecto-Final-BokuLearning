@@ -1,0 +1,169 @@
+.ul-page {
+  background: #ffffff;
+  min-height: 100vh;
+  padding: 0;
+  font-family: Inter, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color: #111827;
+}
+
+/* contenedor central */
+.ul-container {
+  max-width: 980px;
+  margin: 2rem auto;
+}
+.ul-back {
+  background-color: transparent !important;
+  border: none;
+  font-size: 1rem;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ul-back:hover {
+  color: #0b66ff !important;
+}
+.ul-back svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: middle;
+  margin-right: 8px; 
+  color: #374151;
+  background-color: transparent;
+}
+
+/* titulos */
+.ul-title {
+  font-size: 20px;
+  margin: 6px 0;
+  color: #0f172a;
+}
+.ul-sub {
+  color: #6b7280;
+  margin-bottom: 18px;
+}
+
+.ul-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+  padding: 20px;
+  border: 1px solid #e6e9ee;
+}
+
+.ul-card-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+/* botones */
+.btn-remove {
+  background: #ef4444;
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-remove:hover {
+  opacity: 0.95;
+}
+
+.btn-cancelLecture {
+  background: #f3f4f6;
+  color: #111827;
+  border: 1px solid #e6e9ee;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+.btn-cancelLecture:hover {
+  background: #e72a2af5;
+}
+.btn-primary {
+  background: #0b66ff;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* formulario y campos */
+.ul-form {
+  display: grid;
+  gap: 14px;
+}
+.ul-field {
+  display: block;
+}
+
+.ul-label {
+  font-size: 0.9rem;
+  color: #111827;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.ul-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  font-size: 14px;
+  color: #111827;
+}
+.ul-input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+.ul-file-row {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.input-imageLecture::file-selector-button {
+  background-color: #3b82f6; /* Azul */
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  padding: 8px 12px;
+  margin-right: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.input-imageLecture::file-selector-button:hover {
+  background-color: #2563eb;
+}
+.ul-file-chosen {
+  color: #6b7280;
+  font-size: 13px;
+}
+
+/* checkbox */
+.ul-checkbox {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #374151;
+}
+
+/* error */
+.ul-error {
+  color: #b91c1c;
+  background: #fff1f2;
+  border: 1px solid rgba(185, 28, 28, 0.12);
+  padding: 8px 10px;
+  border-radius: 8px;
+}
+
+.ul-form-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+  margin-top: 6px;
+}

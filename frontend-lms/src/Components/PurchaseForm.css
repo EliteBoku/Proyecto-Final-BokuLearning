@@ -1,0 +1,159 @@
+.purchase-modal {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 10, 0.55);
+  padding: 20px;
+  z-index: 1000;
+}
+
+.purchase-card {
+  width: 100%;
+  max-width: 980px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.purchase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.purchase-left {
+  padding: 28px;
+  background: linear-gradient(180deg, #fafafa 0%, #f3f3f3 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  text-align: center;
+}
+
+.badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #f7c948;
+  color: #222;
+  font-weight: 700;
+  font-size: 12px;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+
+.price {
+  font-size: 30px;
+  font-weight: 700;
+  margin-top: 18px;
+  margin-bottom: 20px;
+}
+
+.course-image {
+  width: 320px;
+  height: 180px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  margin-bottom: 14px;
+}
+
+.course-title {
+  font-weight: 700;
+  margin-top: 10px;
+  font-size: 18px;
+}
+.course-sub {
+  font-size: 13px;
+  color: #666;
+  margin-top: 6px;
+}
+
+.purchase-right {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.purchase-right h3 {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+}
+
+.label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+.label input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  margin-top: 6px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.input-note:focus {
+  border-color: #1572ff !important;
+  box-shadow: 0 0 2px rgba(21, 114, 255, 0.2) !important;
+  outline: none;
+}
+
+.purchase-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.btn-primary {
+  background: #1572ff;
+  color: #fff;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+.btn-secondary {
+  background: transparent;
+  border: 1px solid #ccc;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-cancel-pay:hover{
+  background-color: #ef4444;
+}
+.error {
+  margin-top: 10px;
+  color: crimson;
+}
+.small-note {
+  margin-top: 10px;
+  color: #666;
+  font-size: 12px;
+}
+
+@media (max-width: 880px) {
+  .purchase-grid {
+    grid-template-columns: 1fr;
+  }
+  .course-image {
+    width: 100%;
+    height: 160px;
+  }
+  .purchase-left {
+    padding: 18px;
+  }
+  .purchase-right {
+    padding: 18px;
+  }
+}

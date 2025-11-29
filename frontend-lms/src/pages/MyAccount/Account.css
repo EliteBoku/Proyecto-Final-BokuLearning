@@ -1,0 +1,200 @@
+.account-page {
+  padding: 28px;
+  display: flex;
+  justify-content: center;
+}
+.account-card {
+  max-width: 980px;
+  width: 100%;
+  background: #fff;
+  color: #000;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: border 0.3s ease-in-out;
+}
+.account-card:hover {
+  border: 1px solid #0b74ff;
+}
+
+.account-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+.account-avatar {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid #eee;
+}
+.account-data {
+  flex: 1;
+  font-size: 16px;
+}
+.name-user,
+.email-user,
+.profile-user {
+  margin-bottom: 8px;
+}
+.btn-primary {
+  background: #2ecc71;
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+}
+.btn-cancel-modal {
+  background: #f2f2f2;
+  color: #000;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.btn-cancel-modal:hover {
+  background: #e72a2af5;
+}
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+.modal {
+  background: #ffffff;
+  color: #111;
+  padding: 20px;
+  width: 420px;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+.modal h3 {
+  margin-top: 0;
+}
+.input-name {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 14px;
+}
+.input-name:focus {
+  outline: none;
+  border-color: #0b74ff;
+  box-shadow: 0 0 0 2px rgba(11, 116, 255, 0.2);
+}
+.field {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field-label {
+  font-size: 13px;
+  color: #0009;
+}
+.input-image::file-selector-button {
+  background-color: #3b82f6; /* Azul */
+  color: white;
+  border: none;
+  border-radius: 0.25rem;
+  padding: 8px 12px;
+  margin-right: 15px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.input-image::file-selector-button:hover {
+  background-color: #2563eb;
+}
+
+.form-error {
+  margin-top: 8px;
+  color: #ffcccc;
+  background: #4c0000;
+  padding: 8px;
+  border-radius: 6px;
+}
+/* Account.css (añadir) */
+.enrollments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+.enrollment-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0f172a10; /* sutil */
+}
+.enrollment-thumb {
+  width: 120px;
+  height: 70px;
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.enrollment-meta {
+  flex: 1;
+}
+.enrollment-title {
+  font-weight: 600;
+}
+.enrollment-sub {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+}
+
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.progress-bar {
+  width: 220px;
+  height: 12px;
+  background: #e6edf7;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #10b981, #3b82f6);
+  transition: width 900ms cubic-bezier(0.2, 0.9, 0.35, 1);
+}
+.progress-label {
+  min-width: 36px;
+  text-align: right;
+  font-weight: 600;
+  color: #1f2937;
+}
+.enrollment-actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .account-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .account-avatar {
+    width: 120px;
+    height: 120px;
+  }
+  .modal {
+    width: 92%;
+  }
+}

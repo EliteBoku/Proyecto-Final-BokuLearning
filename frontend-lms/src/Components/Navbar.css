@@ -1,0 +1,477 @@
+/* ==== BASE NAVBAR ==== */
+.navbar {
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 2rem;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  z-index: 10;
+}
+
+/* ==== LOGO ==== */
+.navbar__logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-link {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 600;
+  font-size: 1.4rem;
+}
+.brand-link:hover {
+  color: #facc15;
+}
+
+.navbar__logo .icon {
+  color: #facc15;
+  font-size: 1.6rem;
+}
+
+/* ==== LINKS ==== */
+.navbar__links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+  transition: all 0.3s ease;
+}
+
+.navlink {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+}
+
+/* hover/active color */
+.navbar__links a:hover,
+.active {
+  color: #facc15;
+}
+
+/* ==== BOTÓN LOGIN ==== */
+.btn-log {
+  background: #facc15;
+  color: #1e3a8a;
+  border: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn-primary:hover {
+  background: #fde047;
+}
+
+/* ==== BOTÓN HAMBURGUESA ==== */
+.navbar__toggle {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: none;
+}
+
+/* ==== RESPONSIVE (mobile menu) ==== */
+@media (max-width: 768px) {
+  .navbar__toggle {
+    display: block;
+  }
+
+  .navbar__links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    max-height: 0;
+    overflow: hidden;
+    background: linear-gradient(to right, #2563eb, #7c3aed);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0;
+    opacity: 0;
+    transform-origin: top center;
+    transform: translateY(-6px) scaleY(0.98);
+    transition: max-height 300ms ease, opacity 220ms ease, transform 220ms ease;
+    pointer-events: none;
+    box-shadow: 0 12px 30px rgba(2, 6, 23, 0.18);
+    margin: 0;
+    z-index: 999;
+  }
+
+  /* importante: overflow visible para que los dropdown integrados no se corten */
+  .navbar__links.active {
+    max-height: 999px;
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+    pointer-events: auto;
+    overflow: visible;
+  }
+
+  .navbar__links li {
+    width: 100%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+
+  .navbar__links a,
+  .btn-primary {
+    display: block;
+    text-align: left;
+  }
+
+  .navbar__links a,
+  .navbar__links .profile-btn {
+    width: 100%;
+    display: block;
+    text-align: left;
+    padding: 14px 20px;
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .navbar__links .btn-primary {
+    width: 220px;
+    margin: 12px 20px;
+  }
+
+  .navbar__links a:hover,
+  .navbar__links a.active,
+  .profile-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: #fde047 !important;
+  }
+}
+
+/* ----------------------
+   Perfil / Avatar / Menu
+   ---------------------- */
+
+.profile-item {
+  position: relative;
+}
+
+/* boton perfil */
+.profile-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  line-height: 1;
+  z-index: 999 !important;
+}
+
+/* sobreescritura para asegurarnos que dentro de navbar__links el boton no se apile */
+.navbar__links .profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* avatar */
+.profile-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.2);
+}
+
+/* iniciales */
+.avatar-initials {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: #fde047;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+  border: 2px solid rgba(0, 0, 0, 0.06);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.12);
+}
+
+/* meta dentro del boton (nombre + email) */
+.profile-btn__meta {
+  display: none;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1;
+  margin-left: 6px;
+  min-width: 0;
+}
+
+.profile-btn__name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+.profile-btn__email {
+  font-size: 0.75rem;
+  opacity: 0.95;
+  color: rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  max-width: 160px;
+}
+
+/* dropdown - desktop default */
+.profile-dropdown {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 220px;
+  background: #ffffff;
+  color: #0f1724;
+  border-radius: 8px;
+  box-shadow: 0 14px 40px rgba(2, 6, 23, 0.18);
+  padding: 8px;
+  z-index: 9999;
+  border: 1px solid rgba(15, 23, 36, 0.06);
+  animation: dropdownFade 160ms ease;
+}
+
+/* header interno dropdown desktop */
+.profile-dropdown__header {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(15, 23, 36, 0.04);
+  margin-bottom: 8px;
+}
+
+.profile-dropdown__avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  object-fit: cover;
+  border: 2px solid rgba(0, 0, 0, 0.04);
+}
+
+.profile-dropdown__avatar--initials {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: #fde047;
+  color: #1e3a8a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  border: 2px solid rgba(0, 0, 0, 0.04);
+}
+
+.profile-dropdown__meta {
+  line-height: 1;
+}
+.profile-name {
+  font-weight: 700;
+  color: #0f1724;
+}
+.profile-email {
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.profile-dropdown__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.profile-dropdown__list li {
+  margin-bottom: 6px;
+}
+
+.profile-dropdown__list a {
+  display: block;
+  padding: 8px;
+  text-decoration: none;
+  color: #0f1724;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.profile-dropdown__list a:hover {
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.dashboard-link {
+  display: block;
+  padding: 8px;
+  margin-top: 6px;
+  background: #8b5cf6;
+  color: #fff;
+  border-radius: 6px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.logout-btn {
+  width: 100%;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+  background: #fee2e2;
+  color: #991b1b;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* animacion */
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* responsive dropdown integrado en menu (mobile) */
+.profile-dropdown.mobile {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-shadow: none;
+  border: none;
+  background: linear-gradient(to right, #2563eb, #7c3aed);
+  color: white;
+  padding: 0;
+  margin: 0;
+  border-radius: 0;
+  animation: none;
+  width: 100%;
+  z-index: 999;
+}
+
+/* lista dentro del dropdown mobile */
+.profile-dropdown.mobile .profile-dropdown__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+/* item estilo menu mobile */
+.profile-dropdown.mobile .profile-dropdown__list li {
+  width: 100%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin: 0;
+  padding: 0;
+}
+
+.profile-dropdown.mobile .profile-dropdown__list a {
+  display: block;
+  padding: 14px 20px;
+  color: #ffffff;
+  text-decoration: none;
+  font-weight: 600;
+  width: 100%;
+}
+
+/* logout adaptado mobile */
+.profile-dropdown.mobile .logout-btn {
+  width: calc(100% - 40px);
+  margin: 10px 20px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  border: none;
+  padding: 10px 12px;
+  font-weight: 700;
+}
+
+/* dashboard destacado mobile */
+.profile-dropdown.mobile .dashboard-link {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border-radius: 8px;
+  padding: 12px 20px;
+  margin: 8px 16px;
+  text-align: left;
+}
+
+/* hover states mobile */
+.profile-dropdown.mobile .profile-dropdown__list a:hover,
+.profile-dropdown.mobile .dashboard-link:hover,
+.profile-dropdown.mobile .logout-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* ocultar meta/cabecera dentro del dropdown mobile */
+.profile-dropdown.mobile .profile-dropdown__meta,
+.profile-dropdown.mobile .profile-dropdown__avatar,
+.profile-dropdown.mobile .profile-dropdown__avatar--initials {
+  display: none;
+}
+
+/* activar meta dentro del botón solo en mobile */
+@media (max-width: 768px) {
+  .profile-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 16px;
+    width: 100%;
+    text-align: left;
+  }
+
+  .profile-btn__meta {
+    display: flex;
+  }
+
+  .profile-dropdown {
+    left: 12px;
+    right: 12px;
+    top: calc(100% + 8px);
+    min-width: auto;
+  }
+
+  .dashboard-link {
+    margin: 0 !important;
+    width: 220px !important;
+    background-color: transparent !important;
+  }
+
+  .logout-btn {
+    width: 220px !important;
+  }
+}
+
+/* en pantallas grandes ocultamos la meta para evitar que aparezca */
+@media (min-width: 769px) {
+  .profile-btn__meta {
+    display: none;
+  }
+}
